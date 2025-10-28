@@ -20,13 +20,15 @@ This document explains the Object-Oriented Programming architecture of the Kontr
 - `canvasWidth`, `canvasHeight` - Canvas dimensions for boundary checking
 
 **Public Methods:**
-- `moveLeft()`, `moveRight()`, `moveUp()`, `moveDown()` - Movement controls
-- `stopHorizontal()`, `stopVertical()` - Stop movement
+- `moveLeft()`, `moveRight()`, `moveUp()`, `moveDown()` - Move player by directly updating coordinates
 - `changeColor()` - Cycle through color palette
-- `update()` - Update sprite state
+- `update()` - Update sprite state (placeholder for future features)
 - `render()` - Render the sprite
 - `getPosition()` - Get current position
 - `getSprite()` - Access underlying Kontra sprite
+
+**Private Methods:**
+- `enforceBoundaries()` - Keeps player within canvas bounds
 
 **Design Patterns:**
 - **Encapsulation** - Internal sprite details are hidden
@@ -60,6 +62,42 @@ This document explains the Object-Oriented Programming architecture of the Kontr
 - **Factory Pattern** - `createRandom()` static method
 - **Encapsulation** - Internal sprite details are hidden
 - **Single Responsibility** - Only manages obstacle-related logic
+
+## 🎓 Teaching-Friendly Design Choices
+
+### Coordinate-Based Movement
+
+This implementation uses **direct coordinate updates** instead of velocity-based physics:
+
+```typescript
+// Direct approach (easier to understand)
+public moveLeft(): void {
+  this.sprite.x! -= this.speed;  // Directly change position
+  this.enforceBoundaries();      // Check boundaries
+}
+```
+
+**Why this is better for teaching:**
+- ✅ **Clearer cause and effect** - "Move left" immediately changes the x coordinate
+- ✅ **Simpler mental model** - No need to understand velocity, acceleration, or physics
+- ✅ **Direct observation** - Each method call has an immediate, visible result
+- ✅ **Easier debugging** - Students can see exactly where position changes happen
+- ✅ **Better encapsulation example** - `enforceBoundaries()` demonstrates a private helper method
+
+**Alternative (velocity-based) approach:**
+```typescript
+// More complex physics-based approach
+public moveLeft(): void {
+  this.velocity.x = -this.speed;  // Set velocity
+}
+// Position updates in separate update() method
+public update(): void {
+  this.x += this.velocity.x;      // Apply velocity
+  this.enforceBoundaries();
+}
+```
+
+This is more realistic for games but adds complexity that can distract from core OOP concepts.
 
 ## 🎯 Benefits of This OOP Design
 
@@ -137,12 +175,11 @@ class FastObstacle extends Obstacle {
 │ + moveRight()           │
 │ + moveUp()              │
 │ + moveDown()            │
-│ + stopHorizontal()      │
-│ + stopVertical()        │
 │ + changeColor()         │
 │ + update()              │
 │ + render()              │
 │ + getPosition()         │
+│ - enforceBoundaries()   │
 └─────────────────────────┘
 
 ┌─────────────────────────┐

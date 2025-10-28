@@ -12,53 +12,61 @@ export class Player {
       y: y,
       width: 50,
       height: 50,
-      color: this.colors[0],
-      dx: 0,
-      dy: 0,
-      
-      update: () => {
-        // Update position based on velocity
-        this.sprite.x! += this.sprite.dx!;
-        this.sprite.y! += this.sprite.dy!;
-        
-        // Boundary checking
-        if (this.sprite.x! < 0) this.sprite.x = 0;
-        if (this.sprite.y! < 0) this.sprite.y = 0;
-        if (this.sprite.x! + this.sprite.width! > this.canvasWidth) {
-          this.sprite.x = this.canvasWidth - this.sprite.width!;
-        }
-        if (this.sprite.y! + this.sprite.height! > this.canvasHeight) {
-          this.sprite.y = this.canvasHeight - this.sprite.height!;
-        }
-      }
+      color: this.colors[0]
     });
   }
 
   /**
-   * Move the player based on keyboard input
+   * Move the player left by updating x coordinate
    */
   public moveLeft(): void {
-    this.sprite.dx = -this.speed;
+    this.sprite.x! -= this.speed;
+    this.enforceBoundaries();
   }
 
+  /**
+   * Move the player right by updating x coordinate
+   */
   public moveRight(): void {
-    this.sprite.dx = this.speed;
+    this.sprite.x! += this.speed;
+    this.enforceBoundaries();
   }
 
+  /**
+   * Move the player up by updating y coordinate
+   */
   public moveUp(): void {
-    this.sprite.dy = -this.speed;
+    this.sprite.y! -= this.speed;
+    this.enforceBoundaries();
   }
 
+  /**
+   * Move the player down by updating y coordinate
+   */
   public moveDown(): void {
-    this.sprite.dy = this.speed;
+    this.sprite.y! += this.speed;
+    this.enforceBoundaries();
   }
 
-  public stopHorizontal(): void {
-    this.sprite.dx = 0;
-  }
+  /**
+   * Enforce boundary constraints to keep player on screen
+   */
+  private enforceBoundaries(): void {
+    // Keep player within left and right boundaries
+    if (this.sprite.x! < 0) {
+      this.sprite.x = 0;
+    }
+    if (this.sprite.x! + this.sprite.width! > this.canvasWidth) {
+      this.sprite.x = this.canvasWidth - this.sprite.width!;
+    }
 
-  public stopVertical(): void {
-    this.sprite.dy = 0;
+    // Keep player within top and bottom boundaries
+    if (this.sprite.y! < 0) {
+      this.sprite.y = 0;
+    }
+    if (this.sprite.y! + this.sprite.height! > this.canvasHeight) {
+      this.sprite.y = this.canvasHeight - this.sprite.height!;
+    }
   }
 
   /**
@@ -71,9 +79,11 @@ export class Player {
 
   /**
    * Update the player's state
+   * (No longer needed for movement, but kept for consistency with game loop)
    */
   public update(): void {
-    this.sprite.update!();
+    // Movement is now handled directly in move methods
+    // This method can be used for other updates like animations in the future
   }
 
   /**

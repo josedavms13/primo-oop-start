@@ -46,11 +46,8 @@ window.addEventListener('keyup', (e: KeyboardEvent) => {
 // Game loop
 const loop = GameLoop({
   update() {
-    // Reset player velocity
-    player.stopHorizontal();
-    player.stopVertical();
-    
-    // Update player velocity based on keyboard input
+    // Move player based on keyboard input
+    // Each move method directly updates the player's position
     if (keys['ArrowLeft']) player.moveLeft();
     if (keys['ArrowRight']) player.moveRight();
     if (keys['ArrowUp']) player.moveUp();
