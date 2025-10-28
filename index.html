@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontra Game with Module Bundler</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #2c3e50;
+      font-family: Arial, sans-serif;
+    }
+    #game-container {
+      text-align: center;
+    }
+    h1 {
+      color: #ecf0f1;
+      margin-bottom: 20px;
+    }
+    canvas {
+      border: 4px solid #34495e;
+      background: #ecf0f1;
+      display: block;
+      margin: 0 auto;
+    }
+    .controls {
+      color: #ecf0f1;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-container">
+    <h1>Kontra Game Demo</h1>
+    <canvas id="game"></canvas>
+    <div class="controls">
+      <p>Use Arrow Keys to move the square</p>
+      <p>Press Space to change color</p>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
