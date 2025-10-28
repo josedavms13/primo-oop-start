@@ -17,7 +17,7 @@ interface KeyState {
 }
 
 // Create player instance using OOP
-const player = new Player(100, 100, canvas.width, canvas.height);
+const player = new Player(350, 300, canvas.width, canvas.height);
 
 // Create obstacle instances using OOP
 const obstacles: Obstacle[] = [];
@@ -46,19 +46,9 @@ window.addEventListener('keyup', (e: KeyboardEvent) => {
 // Game loop
 const loop = GameLoop({
   update() {
-    // Reset player velocity
-    player.stopHorizontal();
-    player.stopVertical();
-    
-    // Update player velocity based on keyboard input
-    if (keys['ArrowLeft']) player.moveLeft();
-    if (keys['ArrowRight']) player.moveRight();
-    if (keys['ArrowUp']) player.moveUp();
-    if (keys['ArrowDown']) player.moveDown();
-    
+
     // Update all game objects
     player.update();
-    obstacles.forEach(obstacle => obstacle.update());
   },
   
   render() {
@@ -67,7 +57,6 @@ const loop = GameLoop({
     
     // Render all game objects
     player.render();
-    obstacles.forEach(obstacle => obstacle.render());
     
     // Draw player position info
     const position = player.getPosition();

@@ -15,50 +15,7 @@ export class Player {
       color: this.colors[0],
       dx: 0,
       dy: 0,
-      
-      update: () => {
-        // Update position based on velocity
-        this.sprite.x! += this.sprite.dx!;
-        this.sprite.y! += this.sprite.dy!;
-        
-        // Boundary checking
-        if (this.sprite.x! < 0) this.sprite.x = 0;
-        if (this.sprite.y! < 0) this.sprite.y = 0;
-        if (this.sprite.x! + this.sprite.width! > this.canvasWidth) {
-          this.sprite.x = this.canvasWidth - this.sprite.width!;
-        }
-        if (this.sprite.y! + this.sprite.height! > this.canvasHeight) {
-          this.sprite.y = this.canvasHeight - this.sprite.height!;
-        }
-      }
     });
-  }
-
-  /**
-   * Move the player based on keyboard input
-   */
-  public moveLeft(): void {
-    this.sprite.dx = -this.speed;
-  }
-
-  public moveRight(): void {
-    this.sprite.dx = this.speed;
-  }
-
-  public moveUp(): void {
-    this.sprite.dy = -this.speed;
-  }
-
-  public moveDown(): void {
-    this.sprite.dy = this.speed;
-  }
-
-  public stopHorizontal(): void {
-    this.sprite.dx = 0;
-  }
-
-  public stopVertical(): void {
-    this.sprite.dy = 0;
   }
 
   /**
@@ -73,7 +30,20 @@ export class Player {
    * Update the player's state
    */
   public update(): void {
-    this.sprite.update!();
+    // this.sprite.update!();
+        // Update position based on velocity
+        this.sprite.x! += this.sprite.dx!;
+        this.sprite.y! += this.sprite.dy!;
+        
+        // Boundary checking
+        if (this.sprite.x! < 0) this.sprite.x = 0;
+        if (this.sprite.y! < 0) this.sprite.y = 0;
+        if (this.sprite.x! + this.sprite.width! > this.canvasWidth) {
+          this.sprite.x = this.canvasWidth - this.sprite.width!;
+        }
+        if (this.sprite.y! + this.sprite.height! > this.canvasHeight) {
+          this.sprite.y = this.canvasHeight - this.sprite.height!;
+        }
   }
 
   /**
