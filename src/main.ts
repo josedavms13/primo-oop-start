@@ -1,8 +1,8 @@
 // Import only the Kontra modules you need
 // This is the power of module bundlers - tree shaking!
 import { init, GameLoop } from 'kontra';
-import { Player } from './Player';
-import { Obstacle } from './Obstacle';
+import { Player } from './Objects/Player';
+import { Obstacle } from './Objects/Obstacle';
 
 // Initialize Kontra
 const { canvas, context } = init('game');
@@ -20,7 +20,7 @@ interface KeyState {
 const player = new Player(100, 100, canvas.width, canvas.height);
 
 
-const obstacle = new Obstacle(500, 200, 300, 200, canvas.width, canvas.height);
+const obstacle = new Obstacle(500, 200, 300, 200, "#945c12ff");
 
 // Keyboard controls
 const keys: KeyState = {};
