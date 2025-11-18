@@ -1,10 +1,16 @@
 import { Sprite } from 'kontra';
 
+type Status = "Standing" | "Crouched" | "Running"
+
 export class Player {
   private sprite: ReturnType<typeof Sprite>;
-  private colorIndex: number = 0;
-  private readonly colors: string[] = ['#3498db', '#e74c3c', '#2ecc71', '#f39c12', '#9b59b6'];
+  private hpColor: number = 0;
+  private isAlive: boolean = true;
+  private readonly standingColors: string[] = ['#23aa5bff', '#175179ff', '#a06c19ff', '#5f2675ff', '#b33122ff'];
+  private readonly runningColors: string[] = ['#36d879ff', '#3498db', '#ad7418ff', '#9b59b6', '#e74c3c'];
+  private readonly crouchedColors: string[] = ['#085f2cff', '#124a70ff', '#8b5e15ff', '#7a448fff', '#581a13ff'];
   private readonly speed: number = 3;
+  private status: Status = "Standing";
 
   constructor(x: number, y: number, private canvasWidth: number, private canvasHeight: number) {
     this.sprite = Sprite({
@@ -12,69 +18,105 @@ export class Player {
       y: y,
       width: 50,
       height: 50,
-      color: this.colors[0]
+      color: this.standingColors[this.hpColor]
     });
   }
 
+  /** Changes the player's body standing 
+   * 
+  */
+  public standUp(): void {
+    if (this.isAlive) {
+      this.status = "Standing";
+      this.sprite.color = this.standingColors[this.hpColor];
+    }
+  };
+  public crouch(): void {
+    if (!this.isAlive) {
+      return;
+    }
+    this.status = "Crouched";
+    this.sprite.color = this.crouchedColors[this.hpColor]
+  }
+  public run(): void {
+    if (!this.isAlive) {
+      return;
+    }
+    this.status = "Running";
+    this.sprite.color = this.runningColors[this.hpColor]
+  }
   /**
    * Move the player left by updating x coordinate
    */
   public moveLeft(): void {
-    this.sprite.x! -= this.speed;
-    this.enforceBoundaries();
+    if (!this.isAlive) {
+      return;
+    }
+    if (this.status === "Standing") {
+      this.sprite.x! -= this.speed;
+    } else if (this.status === "Running") {
+      this.sprite.x! -= this.speed * 2.5
+    } else if (this.status === "Crouched") {
+      this.sprite.x! -= this.speed * 0.2
+    }
   }
 
   /**
    * Move the player right by updating x coordinate
    */
   public moveRight(): void {
-    this.sprite.x! += this.speed;
-    this.enforceBoundaries();
+    if (!this.isAlive) {
+      return;
+    }
+    if (this.status === "Standing") {
+      this.sprite.x! += this.speed;
+    } else if (this.status === "Running") {
+      this.sprite.x! += this.speed * 2.5
+    } else if (this.status === "Crouched") {
+      this.sprite.x! += this.speed * 0.2
+    }
   }
 
   /**
    * Move the player up by updating y coordinate
    */
   public moveUp(): void {
-    this.sprite.y! -= this.speed;
-    this.enforceBoundaries();
+    if (!this.isAlive) {
+      return;
+    }
+    if (this.status === "Standing") {
+      this.sprite.y! -= this.speed;
+    } else if (this.status === "Running") {
+      this.sprite.y! -= this.speed * 2.5
+    } else if (this.status === "Crouched") {
+      this.sprite.y! -= this.speed * 0.2
+    }
   }
 
   /**
    * Move the player down by updating y coordinate
    */
   public moveDown(): void {
-    this.sprite.y! += this.speed;
-    this.enforceBoundaries();
-  }
-
-  /**
-   * Enforce boundary constraints to keep player on screen
-   */
-  private enforceBoundaries(): void {
-    // Keep player within left and right boundaries
-    if (this.sprite.x! < 0) {
-      this.sprite.x = 0;
+    if (!this.isAlive) {
+      return;
     }
-    if (this.sprite.x! + this.sprite.width! > this.canvasWidth) {
-      this.sprite.x = this.canvasWidth - this.sprite.width!;
-    }
-
-    // Keep player within top and bottom boundaries
-    if (this.sprite.y! < 0) {
-      this.sprite.y = 0;
-    }
-    if (this.sprite.y! + this.sprite.height! > this.canvasHeight) {
-      this.sprite.y = this.canvasHeight - this.sprite.height!;
+    if (this.status === "Standing") {
+      this.sprite.y! += this.speed;
+    } else if (this.status === "Running") {
+      this.sprite.y! += this.speed * 2.5
+    } else if (this.status === "Crouched") {
+      this.sprite.y! += this.speed * 0.2
     }
   }
+
+
 
   /**
    * Change the player's color to the next in the palette
    */
   public changeColor(): void {
-    this.colorIndex = (this.colorIndex + 1) % this.colors.length;
-    this.sprite.color = this.colors[this.colorIndex];
+    this.hpColor = (this.hpColor + 1) % this.standingColors.length;
+    this.sprite.color = this.standingColors[this.hpColor];
   }
 
   /**
@@ -108,5 +150,30 @@ export class Player {
    */
   public getSprite(): ReturnType<typeof Sprite> {
     return this.sprite;
+  }
+
+  /**
+   * Player receives damage
+   */
+  public getHurt(hit: number): void {
+    if (hit < 0 || hit > 5) {
+      throw new Error("Invalid DAMAGE value should be between 1 and 5");
+    }
+
+    // Recebió mas daño de la vida que tenia
+    if (this.hpColor + hit >= this.standingColors.length) {
+      this.die();
+      return;
+    }
+
+
+    // Recibe la daño
+    this.hpColor += hit;
+    this.standUp();
+  }
+
+  private die() {
+    this.sprite.color = '#000000ff';
+    this.isAlive = false;
   }
 }

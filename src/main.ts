@@ -19,13 +19,8 @@ interface KeyState {
 // Create player instance using OOP
 const player = new Player(100, 100, canvas.width, canvas.height);
 
-// Create obstacle instances using OOP
-const obstacles: Obstacle[] = [];
-const OBSTACLE_COUNT = 5;
 
-for (let i = 0; i < OBSTACLE_COUNT; i++) {
-  obstacles.push(Obstacle.createRandom(canvas.width, canvas.height));
-}
+const obstacle = new Obstacle(500, 200, 300, 200, canvas.width, canvas.height);
 
 // Keyboard controls
 const keys: KeyState = {};
@@ -33,14 +28,73 @@ const keys: KeyState = {};
 window.addEventListener('keydown', (e: KeyboardEvent) => {
   keys[e.code] = true;
   
-  // Change player color on spacebar
-  if (e.code === 'Space') {
-    player.changeColor();
+  const doDebug = true;
+  if (doDebug) {
+    console.log("Key Pressed " + e.code);
   }
+
+  
+  // CHange player standing position
+
+  // DVORAK Q
+  // Correr
+  if (e.code === 'KeyX') {
+    console.log('Q');
+    player.run();
+  }
+
+  // DVORAK J
+  // Agacharse
+  if (e.code === 'KeyC') {
+    console.log('J');
+    player.crouch();
+  }
+  
+  // DVORAK K
+  // Stand
+  if (e.code === 'KeyV') {
+    console.log('K')
+  }
+
 });
 
 window.addEventListener('keyup', (e: KeyboardEvent) => {
   keys[e.code] = false;
+
+  const doDebug = true;
+  if (doDebug) {
+    console.log("Key Released " + e.code);
+  }
+
+  // DVORAK 1
+  // HACER 1 de daño 
+  if (e.code === 'Digit1') {
+    player.getHurt(1);
+  }
+
+  // DVORAK 2
+  // Hacer 2 de daño
+  if (e.code === 'Digit2') {
+    player.getHurt(2);
+  }
+
+  // DVORAK Q
+  // Correr
+  if (e.code === 'KeyX') {
+    console.log('Q');
+    player.standUp()
+  }
+
+  // DVORAK J
+  if (e.code === 'KeyC') {
+    console.log('J');
+player.standUp()
+  }
+  
+  // DVORAK K
+  if (e.code === 'KeyV') {
+    console.log('K')
+  }
 });
 
 // Game loop
@@ -52,10 +106,26 @@ const loop = GameLoop({
     if (keys['ArrowRight']) player.moveRight();
     if (keys['ArrowUp']) player.moveUp();
     if (keys['ArrowDown']) player.moveDown();
-    
+
+    // Agacharse
+    if (keys['j']) {
+      console.log('Agacharse')
+    }
+
+    // levantarse
+    if (keys['k']) {
+      console.log('Levantarse')
+
+    }
+
+    // Correr
+    if (keys['q']) {
+      console.log('Correr')
+
+    }
+
     // Update all game objects
     player.update();
-    obstacles.forEach(obstacle => obstacle.update());
   },
   
   render() {
@@ -64,7 +134,9 @@ const loop = GameLoop({
     
     // Render all game objects
     player.render();
-    obstacles.forEach(obstacle => obstacle.render());
+
+    // Obstaculos
+    obstacle.render();
     
     // Draw player position info
     const position = player.getPosition();
