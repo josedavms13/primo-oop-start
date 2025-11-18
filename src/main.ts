@@ -17,7 +17,7 @@ interface KeyState {
 }
 
 // Create player instance using OOP
-const player = new Player(100, 100, canvas.width, canvas.height);
+const player = new Player(350, 300, canvas.width, canvas.height);
 
 
 const obstacle = new Obstacle(500, 200, 300, 200, canvas.width, canvas.height);
