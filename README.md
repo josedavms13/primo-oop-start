@@ -104,20 +104,25 @@ kontra2/
 ├── package.json         # Dependencies and scripts
 ├── tsconfig.json        # TypeScript configuration
 ├── vite.config.js       # Vite bundler configuration
-├── OOP-ARCHITECTURE.md  # OOP design documentation
+├── TEACHING-GUIDE.md    # Step-by-step OOP learning guide
+├── OOP-ARCHITECTURE.md  # Technical OOP documentation
 └── README.md           # This file
 ```
 
 ## 🏗️ OOP Architecture
 
-This project uses **Object-Oriented Programming** principles:
+This project uses **Object-Oriented Programming** principles with **coordinate-based movement** for clarity:
 
-- **`Player` class** - Encapsulates player logic, movement, and color changing
+- **`Player` class** - Encapsulates player logic with direct position updates
 - **`Obstacle` class** - Manages autonomous obstacles with wall bouncing
 - **Separation of concerns** - Each class has a single responsibility
 - **TypeScript types** - Full type safety across all classes
+- **Teaching-friendly** - Simple, direct movement instead of velocity-based physics
 
-See [OOP-ARCHITECTURE.md](./OOP-ARCHITECTURE.md) for detailed documentation.
+### 📚 Documentation
+
+- **[TEACHING-GUIDE.md](./TEACHING-GUIDE.md)** - Learn OOP concepts step-by-step with exercises
+- **[OOP-ARCHITECTURE.md](./OOP-ARCHITECTURE.md)** - Detailed technical documentation
 
 ## 🔧 How It Works Behind the Scenes
 

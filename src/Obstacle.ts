@@ -4,30 +4,38 @@ export class Obstacle {
   private sprite: ReturnType<typeof Sprite>;
   private readonly colors: string[] = ['#e74c3c', '#f39c12', '#2ecc71', '#9b59b6'];
 
+  private _height: number;
+  private widht: number;
   constructor(
-    x: number, 
-    y: number, 
-    private canvasWidth: number, 
-    private canvasHeight: number
+    x: number,
+    y: number,
+    alto: number,
+    ancho: number,
+    private canvasWidth: number,
+    private canvasHeight: number,
+
   ) {
-    const randomColor = this.colors[Math.floor(Math.random() * this.colors.length)];
+    const randomColor = this.colors[0];
     const randomDx = (Math.random() - 0.5) * 2;
     const randomDy = (Math.random() - 0.5) * 2;
+
+    this._height = alto;
+    this.widht = ancho;
 
     this.sprite = Sprite({
       x: x,
       y: y,
-      width: 40,
-      height: 40,
+      width: this.widht,
+      height: this._height,
       color: randomColor,
       dx: randomDx,
       dy: randomDy,
-      
+
       update: () => {
         // Update position
         this.sprite.x! += this.sprite.dx!;
         this.sprite.y! += this.sprite.dy!;
-        
+
         // Bounce off walls
         if (this.sprite.x! < 0 || this.sprite.x! + this.sprite.width! > this.canvasWidth) {
           this.sprite.dx = -this.sprite.dx!;
@@ -39,14 +47,6 @@ export class Obstacle {
     });
   }
 
-  /**
-   * Create a random obstacle within canvas bounds
-   */
-  public static createRandom(canvasWidth: number, canvasHeight: number): Obstacle {
-    const x = Math.random() * (canvasWidth - 40);
-    const y = Math.random() * (canvasHeight - 40);
-    return new Obstacle(x, y, canvasWidth, canvasHeight);
-  }
 
   /**
    * Update the obstacle's state
